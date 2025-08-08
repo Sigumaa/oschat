@@ -1,0 +1,20 @@
+{
+  "smile": {
+    "name": "EM_EMOTE_PATTERN",
+    "type": "int",
+    "on_value": 28,
+    "off_value": 0
+  },
+  "sad": {
+    "name": "EM_EMOTE_PATTERN",
+    "type": "int",
+    "on_value": 27,
+    "off_value": 0
+  },
+  "angry": {
+    "name": "EM_EMOTE_PATTERN",
+    "type": "int",
+    "on_value": 4,
+    "off_value": 0
+  }
+}
