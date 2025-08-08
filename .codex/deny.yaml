@@ -1,0 +1,35 @@
+rules:
+  - id: no-secrets
+    pattern: ".*\\.(env|pem|key|p12|keystore)$"
+    action: block
+    message: "秘密情報ファイルの操作は不可。モック化 or .env.example を使って。"
+
+  - id: no-credentials-inline
+    pattern: "(api_?key|secret|token|password)\\s*="
+    action: review
+    message: "資格情報のハードコード疑い。環境変数に退避して。"
+
+  - id: no-destructive-rm
+    pattern: "rm\\s+-rf\\s+(/|\\.|build|dist|node_modules|venv)"
+    action: block
+    message: "破壊的削除は不可。対象を限定し、確認プロンプトを通すこと。"
+
+  - id: protect-lockfiles
+    pattern: "(package-lock\\.json|pnpm-lock\\.yaml|poetry\\.lock|Pipfile\\.lock)"
+    action: review
+    message: "ロックファイル変更は要理由。依存更新の意図と再現手順を書いて。"
+
+  - id: keep-tests
+    pattern: "(^|/)tests?/.*"
+    action: review
+    message: "テスト削除・無効化は原則禁止。代替検証か理由を書いて。"
+
+  - id: keep-license
+    pattern: "(^|/)LICENSE$"
+    action: block
+    message: "LICENSE の変更は不可。別PRで議論して。"
+
+  - id: git-history
+    pattern: "(git\\s+rebase|git\\s+push\\s+--force)"
+    action: review
+    message: "--force は運用ルールに従うこと。PRに理由と影響範囲を書く。"
